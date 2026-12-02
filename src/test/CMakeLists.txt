@@ -790,8 +790,8 @@ install(
 
 # Internal C++ symbols are hidden by triton-core's export script. Compile the
 # same sources and reuse its build settings for the scheduler regression test.
-get_target_property(scheduler_test_sources triton-core SOURCES)
-get_target_property(scheduler_test_source_dir triton-core SOURCE_DIR)
+get_target_property(scheduler_test_sources triton-core-objects SOURCES)
+get_target_property(scheduler_test_source_dir triton-core-objects SOURCE_DIR)
 list(TRANSFORM scheduler_test_sources PREPEND "${scheduler_test_source_dir}/")
 add_executable(scheduler_regression_test EXCLUDE_FROM_ALL
   scheduler_regression_test.cc ${scheduler_test_sources})
